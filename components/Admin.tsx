@@ -22,7 +22,7 @@ const [fileInputKey,setFileInputKey]=useState(0);
   let imageUrl = p.image_url.trim();
 
   if(selectedFile){
-  const filePath = products/${Date.now()}-${selectedFile.name.replace(/[^a-zA-Z0-9._-]/g, "_")};
+ const filePath = `products/${Date.now()}-${selectedFile.name.replace(/[^a-zA-Z0-9._-]/g, "_")}`;
 
     const {error:uploadError} = await supabase.storage
       .from("product-images")
