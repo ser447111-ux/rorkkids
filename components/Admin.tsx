@@ -59,7 +59,7 @@ async function load() {
   const imageUrls: string[] = [];
 
 for (const file of selectedFiles) {
-  const filePath = products/${Date.now()}-${Math.random().toString(36).slice(2)}-${file.name.replace(/[^a-zA-Z0-9._-]/g, "_")};
+  const filePath = "products/" + Date.now() + "-" + Math.random().toString(36).slice(2) + "-" + file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
 
   const { error: uploadError } = await supabase.storage
     .from("product-images")
