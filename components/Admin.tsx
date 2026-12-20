@@ -18,9 +18,6 @@ export default function Admin(){
 const [fileInputKey,setFileInputKey]=useState(0);
  useEffect(()=>{supabase.auth.getSession().then(({data})=>setSession(data.session));const {data}=supabase.auth.onAuthStateChange((_e,s)=>setSession(s));return()=>data.subscription.unsubscribe();},[]);
 async function load(){
-
-
-Заміни всю функцію load() на цю:
 async function load() {
   setLoading(true);
 
