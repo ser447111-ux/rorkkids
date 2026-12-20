@@ -22,7 +22,7 @@ export default function Admin(){
   category:"",
   image_url:""
 });
- const [selectedFile,setSelectedFile]=useState<File|null>(null);
+ const [selectedFiles,setSelectedFiles]=useState<File[]>([]);
 const [fileInputKey,setFileInputKey]=useState(0);
  useEffect(()=>{supabase.auth.getSession().then(({data})=>setSession(data.session));const {data}=supabase.auth.onAuthStateChange((_e,s)=>setSession(s));return()=>data.subscription.unsubscribe();},[]);
 async function load() {
@@ -56,34 +56,39 @@ async function load() {
   e.preventDefault();
   setError("");
 
-  let imageUrl = p.image_url.trim();
+  const imageUrls: string[] = [];
 
-  if(selectedFile){
- const filePath = `products/${Date.now()}-${selectedFile.name.replace(/[^a-zA-Z0-9._-]/g, "_")}`;
+for (const file of selectedFiles) {
+  const filePath = products/${Date.now()}-${Math.random().toString(36).slice(2)}-${file.name.replace(/[^a-zA-Z0-9._-]/g, "_")};
 
-    const {error:uploadError} = await supabase.storage
-      .from("product-images")
-      .upload(filePath, selectedFile, {
-        contentType: selectedFile.type,
-        upsert: false
-      });
+  const { error: uploadError } = await supabase.storage
+    .from("product-images")
+    .upload(filePath, file, {
+      contentType: file.type,
+      upsert: false
+    });
 
-    if(uploadError){
-      setError("Помилка завантаження фото: " + uploadError.message);
-      return;
-    }
-
-    imageUrl = supabase.storage
-      .from("product-images")
-      .getPublicUrl(filePath).data.publicUrl;
+  if (uploadError) {
+    setError("Помилка завантаження фото: " + uploadError.message);
+    return;
   }
 
+  const { data } = supabase.storage
+    .from("product-images")
+    .getPublicUrl(filePath);
+
+  imageUrls.push(data.publicUrl);
+}
+
+const imageUrl = imageUrls[0] || p.image_url.trim();
+
   const {error} = await supabase.from("products").insert({
-    ...p,
-    image_url: imageUrl,
-    price: Number(p.price),
-    active: true
-  });
+  ...p,
+  image_url: imageUrl,
+  image_urls: imageUrls,
+  price: Number(p.price),
+  active: true
+});
 
   if(error){
     setError(error.message);
@@ -96,7 +101,7 @@ async function load() {
       image_url:""
     });
 
-    setSelectedFile(null);
+   setSelectedFiles([]);
     setFileInputKey(prev=>prev+1);
     load();
   }
@@ -121,16 +126,25 @@ async function load() {
   </label>
 
   <input
-    key={fileInputKey}
-    id="product-photo"
-    type="file"
-    accept="image/*"
-    onChange={e=>setSelectedFile(e.target.files?.[0] || null)}
-  />
+  key={fileInputKey}
+  id="product-photo"
+  type="file"
+  accept="image/*"
+  multiple
+  onChange={e =>
+    setSelectedFiles(Array.from(e.target.files || []))
+  }
+/>
 
-  {selectedFile && (
-    <p>Обрано фото: {selectedFile.name}</p>
-  )}
+{selectedFiles.length > 0 && (
+  <div>
+    <p>Обрано фотографій: {selectedFiles.length}</p>
+
+    {selectedFiles.map((file, index) => (
+      <p key={index}>{file.name}</p>
+    ))}
+  </div>
+)}
 
   <input
     placeholder="Або посилання на фото (https://…)"
