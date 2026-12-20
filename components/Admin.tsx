@@ -4,9 +4,15 @@ import {supabase} from "@/lib/supabase";
 import {LockKeyhole,LogOut,Plus,Package,ShoppingCart,RefreshCw,Trash2} from "lucide-react";
 type Order={id:string;customer_name:string;phone:string;city:string;delivery:string;comment:string;total:number;status:string;items:any[];created_at:string};
 type Product={id:string;name:string;description:string;price:number;category:string;image_url:string|null;active:boolean};
+type Category = {
+  id: number;
+  name: string;
+};
 const statuses=[["new","Нове"],["confirmed","Підтверджено"],["shipped","Відправлено"],["done","Виконано"],["cancelled","Скасовано"]];
 export default function Admin(){
- const [session,setSession]=useState<any>(null),[email,setEmail]=useState(""),[password,setPassword]=useState(""),[tab,setTab]=useState("orders"),[orders,setOrders]=useState<Order[]>([]),[products,setProducts]=useState<Product[]>([]),[loading,setLoading]=useState(false),[error,setError]=useState("");
+ const [session,setSession]=useState<any>(null),[email,setEmail]=useState(""),[password,setPassword]=useState(""),[tab,setTab]=useState("orders"),[orders,setOrders]=useState<Order[]>([]),
+[products,setProducts]=useState<Product[]>([]),
+[categories,setCategories]=useState<Category[]>([]);[loading,setLoading]=useState(false),[error,setError]=useState("");
  const [p,setP]=useState({name:"",description:"",price:"",category:"Іграшки",image_url:""});
  const [selectedFile,setSelectedFile]=useState<File|null>(null);
 const [fileInputKey,setFileInputKey]=useState(0);
