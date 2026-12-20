@@ -12,12 +12,19 @@ const statuses=[["new","Нове"],["confirmed","Підтверджено"],["sh
 export default function Admin(){
  const [session,setSession]=useState<any>(null),[email,setEmail]=useState(""),[password,setPassword]=useState(""),[tab,setTab]=useState("orders"),[orders,setOrders]=useState<Order[]>([]),
 [products,setProducts]=useState<Product[]>([]),
-[categories,setCategories]=useState<Category[]>([]);[loading,setLoading]=useState(false),[error,setError]=useState("");
- const [p,setP]=useState({name:"",description:"",price:"",category:"Іграшки",image_url:""});
+[categories,setCategories]=useState<Category[]>([]),
+[loading,setLoading]=useState(false),
+[error,setError]=useState("");
+ const [p,setP]=useState({
+  name:"",
+  description:"",
+  price:"",
+  category:"",
+  image_url:""
+});
  const [selectedFile,setSelectedFile]=useState<File|null>(null);
 const [fileInputKey,setFileInputKey]=useState(0);
  useEffect(()=>{supabase.auth.getSession().then(({data})=>setSession(data.session));const {data}=supabase.auth.onAuthStateChange((_e,s)=>setSession(s));return()=>data.subscription.unsubscribe();},[]);
-async function load(){
 async function load() {
   setLoading(true);
 
@@ -85,7 +92,7 @@ async function load() {
       name:"",
       description:"",
       price:"",
-      category:"Іграшки",
+     category:"",
       image_url:""
     });
 
