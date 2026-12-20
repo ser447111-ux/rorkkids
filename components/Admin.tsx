@@ -17,11 +17,6 @@ export default function Admin(){
  const [selectedFile,setSelectedFile]=useState<File|null>(null);
 const [fileInputKey,setFileInputKey]=useState(0);
  useEffect(()=>{supabase.auth.getSession().then(({data})=>setSession(data.session));const {data}=supabase.auth.onAuthStateChange((_e,s)=>setSession(s));return()=>data.subscription.unsubscribe();},[]);
- так, щоб категорії підвантажувалися з бази і замість ручного введення була випадаюча кнопка.
-
-Давай зробимо це по черзі, не переписуючи весь код адмінки.
-Крок 1. Заміни функцію load()
-Знайди у своєму коді:
 async function load(){
 
 
