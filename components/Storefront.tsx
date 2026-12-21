@@ -1,4 +1,5 @@
  "use client";
+import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { supabase } from "@/lib/supabase";
 import { ShoppingBag, Search, Heart, ArrowRight, Plus, Minus, X, CheckCircle2 } from "lucide-react";
@@ -42,7 +43,9 @@ export default function Storefront(){
   <section className="hero wrap"><div className="hero-copy"><p className="eyebrow">МАЛЕНЬКІ РЕЧІ — ВЕЛИКА РАДІСТЬ</p><h1>Дитинство,<br/><em>сповнене відкриттів.</em></h1><p className="lead">Речі, які хочеться дарувати. З любов’ю добираємо красиві, корисні та особливі товари для маленьких дослідників.</p><a className="primary" href="#catalog">Перейти до каталогу <ArrowRight size={17}/></a></div><div className="hero-art"><div className="sun"></div><div className="hero-caption">little moments<br/><i>big memories</i></div><div className="toy toy-one">✿</div><div className="toy toy-two">♡</div><div className="toy toy-three">◡</div><div className="hero-note">З любов’ю<br/>до дитинства</div></div></section>
   <section className="benefits wrap"><div><span>01</span><b>Ретельний вибір</b><small>Тільки те, що сподобається дітям</small></div><div><span>02</span><b>Зручне замовлення</b><small>Кілька кроків — і готово</small></div><div><span>03</span><b>Доставка Україною</b><small>До зручного відділення пошти</small></div></section>
   <section className="catalog wrap" id="catalog"><div className="sectionhead"><div><p className="eyebrow">НАША ДОБІРКА</p><h2>Знайдіть щось <em>особливе</em></h2></div><span className="muted">{products.length} товарів</span></div><div className="filters">{categories.map(c=><button key={c} className={category===c?"filter active":"filter"} onClick={()=>setCategory(c)}>{c}</button>)}</div>
-  {loading?<div className="empty">Завантажуємо каталог…</div>:shown.length===0?<div className="empty">Поки що товарів немає. Додайте перші товари через адмінпанель.</div>:<div className="products">{shown.map((p,i)=><article className="product" key={p.id}><div className="productimage">{p.image_url?<img src={p.image_url} alt={p.name}/>:<div className={"placeholder p"+(i%4)}><span>rork kids</span><b>{p.category||"Дитинство"}</b></div>}<button className="quickadd" onClick={()=>add(p)}><Plus size={16}/> До кошика</button></div><div className="productmeta"><div><small>{p.category}</small><h3>{p.name}</h3></div><b>{p.price.toLocaleString("uk-UA")} ₴</b></div><p className="description">{p.description}</p><a
+  {loading?<div className="empty">Завантажуємо каталог…</div>:shown.length===0?<div className="empty">Поки що товарів немає. Додайте перші товари через адмінпанель.</div>:<div className="products">{shown.map((p,i)=><article className="product" key={p.id}><div className="productimage">{p.image_url?<img src={p.image_url} alt={p.name}/>:<div className={"placeholder p"+(i%4)}><span>rork kids</span><b>{p.category||"Дитинство"}</b></div>}<button className="quickadd" onClick={()=>add(p)}><Plus size={16}/> До кошика</button></div><div className="productmeta"><div><small>{p.category}</small><h3>{p.name}</h3></div><b>{p.price.toLocaleString("uk-UA")} ₴</b></div><p className="description"><Link href={/product/${p.id}} className="product-details">
+  Детальніше про товар →
+</Link>{p.description}</p><a
   className="primary"
   href={/product/${p.id}}
   target="_blank"
