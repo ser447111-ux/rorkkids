@@ -18,15 +18,24 @@ type Product = {
 
 export default function CategoryPage() {
   const params = useParams();
+
   const categoryName = decodeURIComponent(
-    String(params.category)
-  );
+    String(params.category || "")
+  )
+    .replace(/[\r\n]+/g, "")
+    .trim();
 
   const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
 
   useEffect(() => {
+    let cancelled = false;
+
     async function loadProducts() {
+      setLoading(true);
+      setError("");
+
       const { data, error } = await supabase
         .from("products")
         .select("*")
@@ -34,15 +43,28 @@ export default function CategoryPage() {
         .eq("category", categoryName)
         .order("created_at", { ascending: false });
 
+      if (cancelled) return;
+
       if (error) {
-        console.error(error);
+        console.error("Помилка завантаження:", error);
+        setError("Не вдалося завантажити товари.");
+        setProducts([]);
+      } else {
+        setProducts((data || []) as Product[]);
       }
 
-      setProducts((data || []) as Product[]);
       setLoading(false);
     }
 
-    loadProducts();
+    if (categoryName) {
+      loadProducts();
+    } else {
+      setLoading(false);
+    }
+
+    return () => {
+      cancelled = true;
+    };
   }, [categoryName]);
 
   return (
@@ -66,6 +88,10 @@ export default function CategoryPage() {
         <div className="empty">
           Завантажуємо товари...
         </div>
+      ) : error ? (
+        <div className="empty">
+          {error}
+        </div>
       ) : products.length === 0 ? (
         <div className="empty">
           У цій категорії поки немає товарів.
@@ -79,7 +105,10 @@ export default function CategoryPage() {
                 className="productimage"
               >
                 {p.image_url ? (
-                  <img src={p.image_url} alt={p.name} />
+                  <img
+                    src={p.image_url}
+                    alt={p.name}
+                  />
                 ) : (
                   <div className={`placeholder p${i % 4}`}>
                     <span>rork kids</span>
@@ -91,6 +120,7 @@ export default function CategoryPage() {
               <div className="productmeta">
                 <div>
                   <small>{p.category}</small>
+
                   <h3>
                     <Link href={`/product/${p.id}`}>
                       {p.name}
@@ -118,6 +148,9 @@ export default function CategoryPage() {
           ))}
         </div>
       )}
+    </main>
+  );
+}
     </main>
   );
 }
