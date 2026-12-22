@@ -312,46 +312,48 @@ export default function Storefront() {
           </div>
         ) : (
           <div className="products">
-            {shown.map((p, i) => (
-              <article className="product" key={p.id}>
-                <div className="productimage">
-                  {p.image_url ? (
-                    <img src={p.image_url} alt={p.name} />
-                  ) : (
-                    <div className={`placeholder p${i % 4}`}>
-                      <span>rork kids</span>
-                      <b>{p.category || "Дитинство"}</b>
-                    </div>
-                  )}
+           {shown.map((p, i) => (
+  <article className="product" key={p.id}>
+    <div className="productimage">
+      <Link href={`/product/${p.id}`} target="_blank">
+        {p.image_url ? (
+          <img src={p.image_url} alt={p.name} />
+        ) : (
+          <div className={`placeholder p${i % 4}`}>
+            <span>rork kids</span>
+            <b>{p.category || "Дитинство"}</b>
+          </div>
+        )}
+      </Link>
 
-                  <button
-                    className="quickadd"
-                    onClick={() => add(p)}
-                  >
-                    <Plus size={16} /> До кошика
-                  </button>
-                </div>
+      <button className="quickadd" onClick={() => add(p)}>
+        <Plus size={16} /> До кошика
+      </button>
+    </div>
 
-                <div className="productmeta">
-                  <div>
-                    <small>{p.category}</small>
-                    <h3>{p.name}</h3>
-                  </div>
+    <div className="productmeta">
+      <div>
+        <small>{p.category}</small>
+        <h3>
+          <Link href={`/product/${p.id}`} target="_blank">
+            {p.name}
+          </Link>
+        </h3>
+      </div>
+      <b>{p.price.toLocaleString("uk-UA")} ₴</b>
+    </div>
 
-                  <b>{p.price.toLocaleString("uk-UA")} ₴</b>
-                </div>
+    <p className="description">{p.description}</p>
 
-                <p className="description">{p.description}</p>
-
-                <Link
-                  href={`/product/${p.id}`}
-                  className="product-details"
-                >
-                  Детальніше про товар{" "}
-                  <ArrowRight size={16} />
-                </Link>
-              </article>
-            ))}
+    <Link
+      className="primary"
+      href={`/product/${p.id}`}
+      target="_blank"
+    >
+      Детальніше про товар <ArrowRight size={16} />
+    </Link>
+  </article>
+))}
           </div>
         )}
       </section>
