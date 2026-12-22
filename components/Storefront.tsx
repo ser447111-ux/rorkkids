@@ -290,18 +290,20 @@ export default function Storefront() {
         </div>
 
         <div className="filters">
-          {categories.map((c) => (
-            <button
-              key={c}
-              className={
-                category === c ? "filter active" : "filter"
-              }
-              onClick={() => setCategory(c)}
-            >
-              {c}
-            </button>
-          ))}
-        </div>
+  {categories.map((c) => (
+    <Link
+      key={c}
+      href={
+        c === "Усі товари"
+          ? "/#catalog"
+          : `/category/${encodeURIComponent(c)}`
+      }
+      className="filter"
+    >
+      {c}
+    </Link>
+  ))}
+</div>
 
         {loading ? (
           <div className="empty">Завантажуємо каталог…</div>
